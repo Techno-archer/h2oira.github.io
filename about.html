@@ -13,9 +13,9 @@ content="About H₂O Institutional Reasoning Architecture">
 
 <link rel="stylesheet" href="assets/css/style.css">
 
-<link rel="icon"
-type="image/png"
-href="assets/images/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -35,25 +35,16 @@ HEADER
 
     <div class="container nav">
 
-        <div class="brand">
+        <a href="index.html" class="brand" aria-label="H₂O Institutional Reasoning Architecture home">
+            <img src="assets/images/h2o-masthead.png" alt="H₂O Institutional Reasoning Architecture" class="header-masthead">
+        </a>
 
-<img
-src="assets/images/h2o-masthead.png"
-alt="H₂O Institutional Reasoning Architecture"
-class="header-masthead">
-
-</div>
-
-        <nav>
-
+        <nav aria-label="Primary navigation">
             <a href="index.html">HOME</a>
-
+            <a href="about.html" style="color:var(--gold-light);opacity:1;">ABOUT</a>
             <a href="#publications">PUBLICATIONS</a>
-
-            <a href="#assessment">ASSESSMENT</a>
-
+            <a href="#assessment" data-ira-open>ASSESSMENT</a>
             <a href="#contact">CONTACTS</a>
-
         </nav>
 
     </div>
@@ -427,7 +418,7 @@ Evolution
 FOUNDATIONAL PUBLICATIONS
 ======================================= -->
 
-<section class="publications">
+<section id="publications" class="publications">
 
 <div class="container">
 
@@ -695,7 +686,7 @@ Constitutional reasoning ensures both remain worthy of trust.
 <div style="text-align:center;margin-top:70px;">
 
 <a class="btn-gold"
-href="papers/paper1.html">
+href="assets/Paper_001_Constitutional_Edition.pdf">
 
 Continue to Paper I →
 
@@ -711,51 +702,90 @@ Continue to Paper I →
 FOOTER
 ======================================= -->
 
-<footer>
+<footer id="contact">
+    <div class="container footer-main">
+        <div class="footer-brand">
+            <img src="assets/images/h2o-footer-seal.png" alt="H₂O Institutional Reasoning Architecture seal">
+            <div class="footer-divider" aria-hidden="true"></div>
+            <div class="footer-brand-copy">
+                <div class="footer-title">H₂O</div>
+                <p>Institutional Reasoning Architecture<br>for Computational Reasoning Systems</p>
+            </div>
+        </div>
 
-<div class="container">
+        <div class="footer-social" aria-label="Contact H₂O">
+            <a href="https://wa.me/27772968632" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +27 77 296 8632" class="contact-social whatsapp">
+                <span class="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.78 11.78 0 0 0 12.08 0C5.56 .0 .26 5.3 .26 11.82c0 2.08 .54 4.11 1.57 5.9L.16 24l6.43-1.64a11.8 11.8 0 0 0 5.48 1.35h.01c6.51 0 11.81-5.3 11.81-11.82 0-3.16-1.23-6.13-3.37-8.41zM12.08 21.73h-.01a9.84 9.84 0 0 1-5.02-1.37l-.36-.21-3.82.98 1.02-3.72-.23-.38a9.82 9.82 0 0 1-1.51-5.21c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.03 6.96 2.9a9.78 9.78 0 0 1 2.88 6.97c0 5.42-4.41 9.83-9.75 9.87zm5.4-7.37c-.29-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.19-.33.22-.62.07-1.7-.85-2.81-1.52-3.93-3.44-.3-.52 .3-.48 .86-1.6.1-.2 .05-.37-.03-.52-.07-.15-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5 .07-.76 .37-.26 .29-1 1-1 2.43s1.03 2.82 1.17 3.02c.14 .19 2.03 3.1 4.92 4.35.69 .3 1.22 .48 1.64 .62.69 .22 1.32 .19 1.82 .12.56-.08 1.7-.69 1.94-1.36.24-.67 .24-1.24 .17-1.36-.07-.12-.26-.19-.55-.34z"/></svg></span>
+                <span class="social-copy"><strong>WHATSAPP</strong><small>+27 77 296 8632</small></span>
+            </a>
+            <div class="social-separator" aria-hidden="true"></div>
+            <a href="https://ca.linkedin.com/in/heinrich-sauberman-49ab6b242" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="contact-social linkedin">
+                <span class="social-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s1.98 .9 1.98 2zM1.5 8h3V22h-3V8zm7 0h2.9v1.9h.04c.4-.8 1.4-1.9 3-1.9 3.2 0 3.8 2.1 3.8 4.8V22h-3v-7.2c0-1.7 0-3.9-2.4-3.9s-2.8 1.8-2.8 3.8V22h-3V8z"/></svg></span>
+                <span class="social-copy"><strong>LINKEDIN</strong><small>Connect with us</small></span>
+            </a>
+        </div>
+    </div>
 
-<div class="footer-grid">
-
-<div class="footer-brand">
-
-<img src="assets/images/h2o-footer-seal.png">
-
-<div>
-
-<h3>
-
-Institutional Reasoning Architecture
-
-</h3>
-
-<p>
-
-Constitutional Governance for Computational Reasoning
-
-</p>
-
-</div>
-
-</div>
-
-
-</div>
-
-<div class="footer-bottom">
-
-<p>
-
-© 2026 H₂O Institutional Reasoning Architecture All Rights Reserved.
-
-</p>
-
-</div>
-
-</div>
-
+    <div class="container footer-bottom">
+        <p>© 2026 H₂O Institutional Reasoning Architecture · All Rights Reserved.</p>
+    </div>
 </footer>
 
-</body>
+<!-- ========================================================= -->
+<!-- FLOATING INSTITUTIONAL REASONING ASSESSMENT MODAL         -->
+<!-- ========================================================= -->
+<div id="ira-assessment-modal" class="ira-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ira-modal-title" hidden>
+    <div class="ira-modal-dialog">
+        <button type="button" class="ira-modal-close" data-ira-close aria-label="Close Assessment Request">&times;</button>
+        <div class="ira-modal-header">
+            <img src="assets/images/h2o-seal.png" alt="H₂O Strategic Reasoning Architecture — Institutional Reasoning Seal" class="ira-modal-seal">
+            <div class="ira-modal-header-copy">
+                <div class="section-kicker">INSTITUTIONAL ASSURANCE</div>
+                <h3 id="ira-modal-title">Request an Institutional Reasoning Assessment</h3>
+                <p>Submit institutional parameters for a structured architectural readiness review.</p>
+            </div>
+        </div>
+        <form id="h2o-assessment-form" class="ira-modal-form" novalidate>
+            <div class="ira-modal-row">
+                <div class="ira-modal-field">
+                    <label for="assess-org">Institution / Organization *</label>
+                    <input type="text" id="assess-org" name="organization" required placeholder="e.g., Sovereign Fund / Enterprise / Regulator">
+                </div>
+                <div class="ira-modal-field">
+                    <label for="assess-name">Full Name &amp; Title *</label>
+                    <input type="text" id="assess-name" name="name" required placeholder="Full Name, Role">
+                </div>
+            </div>
+            <div class="ira-modal-row">
+                <div class="ira-modal-field">
+                    <label for="assess-email">Institutional Email *</label>
+                    <input type="email" id="assess-email" name="email" required placeholder="name@institution.com">
+                </div>
+                <div class="ira-modal-field">
+                    <label for="assess-scope">Primary Assessment Scope *</label>
+                    <select id="assess-scope" name="scope" required>
+                        <option value="">Select assessment scope...</option>
+                        <option value="Constitutional AI Governance">Constitutional AI Governance &amp; Oversight</option>
+                        <option value="Enterprise Reasoning Architecture">Enterprise Reasoning Architecture</option>
+                        <option value="Scientific &amp; Regulatory Evidence Gate">Scientific &amp; Regulatory Evidence Gate</option>
+                        <option value="Capital &amp; Fiduciary Structuring">Capital &amp; Fiduciary Structuring</option>
+                    </select>
+                </div>
+            </div>
+            <div class="ira-modal-field">
+                <label for="assess-notes">Institutional Context &amp; Objectives *</label>
+                <textarea id="assess-notes" name="notes" rows="4" required placeholder="Describe your decision environment, governance requirements, or target timeline..."></textarea>
+            </div>
+            <div class="ira-modal-actions">
+                <button type="submit" class="ira-btn-submit">Submit Assessment Request</button>
+                <button type="button" id="h2o-copy-brief" class="ira-btn-secondary">Copy Brief</button>
+                <button type="button" class="ira-btn-close-text" data-ira-close>Close</button>
+            </div>
+            <div id="h2o-assessment-status" class="ira-modal-status" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+</div>
 
+<script src="assets/js/main.js"></script>
+</body>
 </html>

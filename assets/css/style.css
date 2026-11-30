@@ -150,3 +150,196 @@ footer{background:var(--navy);color:#fff;padding:58px 0 25px;border-top:1px soli
     .footer-social{flex-wrap:wrap;}
     .social-separator{display:none;}
 }
+
+
+/* ==========================================================
+   FLOATING INSTITUTIONAL REASONING ASSESSMENT MODAL
+   Dark Navy (#000c20 / #001631) + Gold (#c7a44a) + High-Contrast Text
+========================================================== */
+.ira-modal-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:rgba(0,8,22,.82);
+    backdrop-filter:blur(6px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow-y:auto;
+}
+.ira-modal-backdrop.is-open{
+    display:flex;
+}
+.ira-modal-dialog{
+    position:relative;
+    width:min(740px,100%);
+    max-height:92vh;
+    overflow-y:auto;
+    background:linear-gradient(155deg,#020f26 0%,#061a3a 60%,#0a254e 100%);
+    color:#f8fafc;
+    border:1.5px solid rgba(199,164,74,.65);
+    border-radius:16px;
+    box-shadow:0 28px 70px rgba(0,0,0,.65),0 0 0 1px rgba(227,200,120,.15);
+    padding:34px 36px 32px;
+}
+.ira-modal-close{
+    position:absolute;
+    top:16px;
+    right:18px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid rgba(227,200,120,.45);
+    background:rgba(255,255,255,.06);
+    color:#e3c878;
+    font-size:1.35rem;
+    line-height:1;
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    transition:all .2s ease;
+}
+.ira-modal-close:hover{
+    background:rgba(199,164,74,.22);
+    color:#ffffff;
+    border-color:#e3c878;
+}
+.ira-modal-header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding-bottom:20px;
+    margin-bottom:22px;
+    border-bottom:1px solid rgba(199,164,74,.30);
+    padding-right:36px;
+}
+.ira-modal-seal{
+    width:84px;
+    height:84px;
+    flex:0 0 84px;
+    object-fit:contain;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));
+}
+.ira-modal-header-copy .section-kicker{
+    color:#e3c878;
+    margin-bottom:6px;
+}
+.ira-modal-header-copy h3{
+    color:#ffffff;
+    font-size:1.55rem;
+    font-weight:500;
+    line-height:1.25;
+    margin-bottom:6px;
+}
+.ira-modal-header-copy p{
+    color:#cbd5e1;
+    font-size:.94rem;
+    line-height:1.5;
+}
+.ira-modal-form{
+    display:grid;
+    gap:15px;
+    text-align:left;
+}
+.ira-modal-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+}
+.ira-modal-field label{
+    display:block;
+    color:#e3c878;
+    font-size:.82rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+}
+.ira-modal-field input,
+.ira-modal-field select,
+.ira-modal-field textarea{
+    width:100%;
+    padding:11px 13px;
+    border-radius:8px;
+    border:1px solid rgba(199,164,74,.38);
+    background:#03122b;
+    color:#ffffff;
+    font-family:inherit;
+    font-size:.95rem;
+    line-height:1.45;
+}
+.ira-modal-field input::placeholder,
+.ira-modal-field textarea::placeholder{
+    color:#94a3b8;
+}
+.ira-modal-field input:focus,
+.ira-modal-field select:focus,
+.ira-modal-field textarea:focus{
+    outline:none;
+    border-color:#e3c878;
+    box-shadow:0 0 0 3px rgba(199,164,74,.20);
+}
+.ira-modal-field select option{
+    background:#03122b;
+    color:#ffffff;
+}
+.ira-modal-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:center;
+    margin-top:6px;
+}
+.ira-btn-submit{
+    background:#c7a44a;
+    color:#000c20;
+    font-weight:700;
+    font-size:.93rem;
+    letter-spacing:.03em;
+    padding:13px 24px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+.ira-btn-submit:hover{
+    background:#e3c878;
+}
+.ira-btn-secondary{
+    background:transparent;
+    color:#f8fafc;
+    font-weight:600;
+    font-size:.9rem;
+    padding:12px 20px;
+    border:1.5px solid rgba(255,255,255,.55);
+    border-radius:8px;
+    cursor:pointer;
+}
+.ira-btn-secondary:hover{
+    border-color:#e3c878;
+    color:#e3c878;
+}
+.ira-btn-close-text{
+    margin-left:auto;
+    background:transparent;
+    color:#cbd5e1;
+    border:none;
+    font-size:.88rem;
+    text-decoration:underline;
+    cursor:pointer;
+    padding:8px 4px;
+}
+.ira-btn-close-text:hover{
+    color:#ffffff;
+}
+.ira-modal-status{
+    font-size:.92rem;
+    font-weight:500;
+    min-height:1.4em;
+}
+@media(max-width:640px){
+    .ira-modal-dialog{padding:24px 20px;}
+    .ira-modal-header{flex-direction:column;text-align:center;padding-right:0;}
+    .ira-modal-row{grid-template-columns:1fr;}
+    .ira-btn-close-text{margin-left:0;}
+}
