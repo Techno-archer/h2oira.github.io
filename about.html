@@ -783,5 +783,35 @@ FOOTER
 </div>
 
 <script src="assets/js/main.js"></script>
+<script type="module">
+import { buildIRAPayload, submitIRAAssessment } from './assets/js/ira-intake-bridge.js';
+
+const form = document.getElementById('ira-assessment-form');
+const button = document.getElementById('send-button');
+const status = document.getElementById('submit-status');
+const confirmation = document.getElementById('confirmation');
+const receipt = document.getElementById('receipt');
+
+if (form) {
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        button.disabled = true;
+        status.textContent = 'Submitting securely…';
+
+        try {
+            const payload = buildIRAPayload(form);
+            const result = await submitIRAAssessment(payload);
+            form.style.display = 'none';
+            confirmation.classList.add('show');
+            receipt.textContent = result.assessment_id ? `Assessment reference: ${result.assessment_id}` : 'Assessment reference received.';
+        } catch (error) {
+            button.disabled = false;
+            status.textContent = error?.message || 'The submission could not be processed. Please try again.';
+        }
+    });
+}
+</script>
 </body>
 </html>
