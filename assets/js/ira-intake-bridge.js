@@ -11,7 +11,7 @@
  */
 
 const IRA_INTAKE_ENDPOINT =
-    'https://script.google.com/macros/s/AKfycbwy6LTXQikoALkEcBsBK09Lz4NvSuWSkyAdeVX51qRkrJ_n0oWWQf9C4eShX4UMnTyt/exec';
+    'https://script.google.com/macros/s/AKfycbzWBgcoOepr6Ze_bemmTZ0LPSl5YGSsyxx5BFD66AVC1RFMCI7mruBcc0lXkFLXmeLs/exec';
 
 const IRA_INTAKE_VERSION = 'IRA_SUBMISSION_V0.2';
 
