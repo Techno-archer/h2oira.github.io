@@ -19,6 +19,7 @@
       <a class="nav-pill" href="../operations/index.html">01 / Workshop &amp; Fleet</a>
       <a class="nav-pill active" href="index.html">02 / Offsite Governance</a>
       <a class="nav-pill" href="../capital/index.html">03 / ESG Capital Legibility</a>
+          <button type="button" class="nav-pill intake-trigger" data-open-intake data-pillar="governance">Initiate Mandate</button>
     </nav>
   </header>
 
@@ -94,7 +95,7 @@
 
       <div class="slide-bottom-bar">
         <span style="font-size:0.86rem; color:var(--ink-secondary);">Mandates: Listed boards, mid-tier industrial/mining operators, trusts &amp; foundations.</span>
-        <a class="action-cta" href="mailto:info@h2o-esg.com?subject=Offsite%20Institutional%20Governance%20Mandate">Initiate Governance Mandate &rarr;</a>
+        <button type="button" class="action-cta" data-open-intake data-pillar="governance">Initiate Governance Mandate &rarr;</button>
       </div>
     </div>
   </main>
@@ -112,7 +113,7 @@
       <div id="m-grid" class="modal-grid"></div>
       <div class="modal-footer">
         <span id="m-scope" style="font-size:0.82rem; color:var(--ink-muted);"></span>
-        <a class="action-cta" href="mailto:info@h2o-esg.com?subject=Governance%20Advisory%20%26%20Live%20Audit%20Briefing">Request Governance Proposal &rarr;</a>
+        <button type="button" class="action-cta" data-open-intake data-pillar="governance">Request Governance Proposal &rarr;</button>
       </div>
     </div>
   </div>
@@ -189,5 +190,6 @@
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
   </script>
+  <script src="../assets/js/h2o-intake.js"></script>
 </body>
 </html>
