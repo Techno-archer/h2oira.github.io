@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 / Workshop &amp; Fleet Intelligence | H2O</title>
+  <link rel="stylesheet" href="../assets/css/h2o-deck.css" />
+  <link rel="icon" type="image/jpeg" href="../assets/images/h2o-crest.png" />
+</head>
+<body>
+  <header class="deck-header">
+    <a class="brand" href="../index.html">
+      <div class="brand-mark"><img src="../assets/images/h2o-crest.png" alt="H2O Sovereign Brand Crest" /></div>
+      <div>
+        <div class="brand-sub">&larr; Return to Architecture Overview</div>
+      </div>
+    </a>
+    <nav class="nav-pills">
+      <a class="nav-pill active" href="index.html">01 / Workshop &amp; Fleet</a>
+      <a class="nav-pill" href="../offsite-governance/index.html">02 / Offsite Governance</a>
+      <a class="nav-pill" href="../capital/index.html">03 / ESG Capital Legibility</a>
+    </nav>
+  </header>
+
+  <main class="deck-stage">
+    <div class="slide-frame theme-cyan">
+      <div class="slide-banner">
+        <h1>Workshop Automation, Database Plugins &amp; Fleet Intelligence</h1>
+        <span class="slide-badge badge-cyan">01 / BAY-TO-BOARDROOM TELEMETRY</span>
+      </div>
+
+      <div class="slide-hero-grid">
+        <div class="slide-artwork">
+          <img src="../assets/images/plate-01-workshop.png" alt="Workshop Automation and Fleet Diagnostic Schematic" />
+          <div class="artwork-overlay-tag">
+            SYSTEM FLOW: VIN / DISC SCAN &rarr; VEHICLE SPEC &rarr; EXACT BATTERY &amp; PARTS FITMENT &rarr; VERIFIED SERVICE RECORD
+          </div>
+        </div>
+
+        <div class="slide-thesis">
+          <div>
+            <span class="pipeline-label">Operational Proposition</span>
+            <p class="thesis-lead">
+              Commercial workshops, battery fitment centers, and fleet operators lose margin daily to manual catalog lookups, mismatched battery specifications, and rejected warranty claims. H2O connects vehicle identification directly to live fitment specifications, automated quoting, and lifecycle diagnostics—without replacing your existing accounting software.
+            </p>
+          </div>
+          <div class="highlight-box">
+            <h3>Commercial Advantage Over Legacy Workshop Software</h3>
+            <p>Instead of paying expensive per-lookup API tolls or relying on manual counter guesswork, workshops gain instant VIN-to-part certainty, automated job cards, and verified fleet maintenance records in a single unified workflow.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chevron-pipeline">
+        <span class="pipeline-label">Interactive Deck Sections &mdash; Click Any Module for Full Operational Briefing</span>
+        <div class="chevron-row">
+          <div class="chevron-node" data-node="vin" role="button" tabindex="0">
+            <div>
+              <span class="node-step">MODULE 01</span>
+              <div class="node-title">VIN &amp; Disc Resolution</div>
+              <div class="node-sub">Instant Make, Model, Year &amp; Engine identification at bay intake.</div>
+            </div>
+            <span class="node-cta">OPEN BRIEFING &rarr;</span>
+          </div>
+
+          <div class="chevron-node" data-node="fitment" role="button" tabindex="0">
+            <div>
+              <span class="node-step">MODULE 02</span>
+              <div class="node-title">Battery &amp; Parts Fitment</div>
+              <div class="node-sub">Exact CCA/Ah specs, terminal layout &amp; OEM cross-references.</div>
+            </div>
+            <span class="node-cta">OPEN BRIEFING &rarr;</span>
+          </div>
+
+          <div class="chevron-node" data-node="workflow" role="button" tabindex="0">
+            <div>
+              <span class="node-step">MODULE 03</span>
+              <div class="node-title">Automated Workshop Flow</div>
+              <div class="node-sub">One-click quoting, stock allocation &amp; digital job-card plugins.</div>
+            </div>
+            <span class="node-cta">OPEN BRIEFING &rarr;</span>
+          </div>
+
+          <div class="chevron-node" data-node="fleet" role="button" tabindex="0">
+            <div>
+              <span class="node-step">MODULE 04</span>
+              <div class="node-title">Fleet &amp; Warranty Proof</div>
+              <div class="node-sub">Predictive failure alerts, regional stock insights &amp; warranty packs.</div>
+            </div>
+            <span class="node-cta">OPEN BRIEFING &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-bottom-bar">
+        <span style="font-size:0.86rem; color:var(--ink-secondary);">Deployment: Independent workshops, battery fitment networks &amp; commercial fleet operators.</span>
+        <a class="action-cta" href="mailto:info@h2o-esg.com?subject=Workshop%20%26%20Fleet%20Automation%20Consultation">Schedule Workshop / Fleet Demo &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="section-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="briefing-modal">
+      <div class="modal-header">
+        <div>
+          <span id="m-eyebrow" class="modal-eyebrow">MODULE BRIEFING</span>
+          <h2 id="m-title">Title</h2>
+        </div>
+        <button id="m-close" class="close-btn" type="button">ESC / CLOSE</button>
+      </div>
+      <p id="m-overview" class="modal-overview"></p>
+      <div id="m-grid" class="modal-grid"></div>
+      <div class="modal-footer">
+        <span id="m-scope" style="font-size:0.82rem; color:var(--ink-muted);"></span>
+        <a class="action-cta" href="mailto:info@h2o-esg.com?subject=Workshop%20%26%20Fleet%20Integration%20Inquiry">Request Integration Specs &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="deck-footer">
+    <a href="../index.html">&larr; Main Architecture Deck</a>
+    <a href="../offsite-governance/index.html">Next Plate: 02 / Offsite Governance &rarr;</a>
+  </footer>
+
+  <script>
+    const DATA = {
+      vin: {
+        eyebrow: "01 / MODULE 01 — VEHICLE IDENTIFICATION",
+        title: "Instant VIN & License-Disc Resolution at Bay Intake",
+        overview: "Eliminates manual transcription errors and counter delays the moment a vehicle arrives. Scanning a license disc or entering a VIN resolves complete vehicle architecture, engine variant, stop-start requirements, and electrical load profile.",
+        cards: [
+          { h: "Zero-Latency Bay Capture", p: "Mobile and desktop barcode/VIN capture resolves Make, Model, Year, Trim, and Engine Code in seconds." },
+          { h: "Stop-Start & Auxiliary Detection", p: "Automatically identifies AGM, EFB, and dual-battery vehicle configurations to prevent under-spec installations." },
+          { h: "Direct Customer & Fleet Linking", p: "Associates every scan with customer history, odometer reading, and commercial fleet account rules." }
+        ],
+        scope: "Deliverable: Instant bay-intake lookup plugin & vehicle profile record."
+      },
+      fitment: {
+        eyebrow: "01 / MODULE 02 — PRECISION FITMENT ENGINE",
+        title: "Battery Specifications & Automotive Parts Cross-Reference",
+        overview: "Matches resolved vehicle specifications directly against Cold Cranking Amps (CCA), reserve capacity, physical tray dimensions, terminal polarity, and OEM/aftermarket replacement parts.",
+        cards: [
+          { h: "Exact Electrical & Physical Match", p: "Filters out incompatible case sizes, hold-downs, and terminal layouts before stock leaves the shelf." },
+          { h: "Multi-Brand OEM & Aftermarket Matrix", p: "Displays primary and approved alternative part numbers with real-time margin and availability visibility." },
+          { h: "Elimination of Wrong-Fitment Returns", p: "Cuts costly technician rework, premature battery sulfation, and customer comebacks." }
+        ],
+        scope: "Deliverable: Live battery & parts fitment catalog synchronized to workshop inventory."
+      },
+      workflow: {
+        eyebrow: "01 / MODULE 03 — WORKFLOW AUTOMATION",
+        title: "Automated Quoting, Stock Control & Digital Job Cards",
+        overview: "Bridges the parts counter, technician bay, and invoicing desk without requiring workshops to rip out their existing accounting or point-of-sale platforms.",
+        cards: [
+          { h: "One-Click Customer Quotes", p: "Generates itemized parts-and-labor quotes directly from the VIN fitment result for instant customer approval." },
+          { h: "Diagnostic Tester Integration", p: "Attaches conductance, cranking-voltage, and alternator-ripple test results directly to the digital job card." },
+          { h: "Non-Disruptive Accounting Sync", p: "Exports clean invoice, stock-movement, and scrap-core credit records into existing accounting software." }
+        ],
+        scope: "Deliverable: Automated digital job-card, quoting & inventory synchronization."
+      },
+      fleet: {
+        eyebrow: "01 / MODULE 04 — FLEET & WARRANTY INTELLIGENCE",
+        title: "Predictive Fleet Health, Regional Stock & Warranty Proof",
+        overview: "Transforms everyday service records into high-value operational intelligence for multi-branch workshops, battery distributors, and commercial fleet operators.",
+        cards: [
+          { h: "Predictive Fleet Failure Alerts", p: "Tracks battery state-of-health trends across commercial fleets to schedule proactive replacement before roadside breakdown." },
+          { h: "Manufacturer-Grade Warranty Packs", p: "Links serial-numbered installations to installation test logs and mileage, eliminating disputed supplier warranty claims." },
+          { h: "Regional Vehicle-Parc Stocking", p: "Identifies high-demand vehicle models operating within your branch catchment area to optimize working capital in stock." }
+        ],
+        scope: "Deliverable: Fleet health dashboard, automated warranty dossiers & stock optimization."
+      }
+    };
+
+    const modal = document.getElementById("section-modal");
+    document.querySelectorAll(".chevron-node").forEach(node => {
+      const open = () => {
+        const d = DATA[node.dataset.node];
+        document.getElementById("m-eyebrow").textContent = d.eyebrow;
+        document.getElementById("m-title").textContent = d.title;
+        document.getElementById("m-overview").textContent = d.overview;
+        document.getElementById("m-scope").textContent = d.scope;
+        const grid = document.getElementById("m-grid");
+        grid.innerHTML = d.cards.map(c => `<div class="modal-card"><h4>${c.h}</h4><p>${c.p}</p></div>`).join("");
+        modal.classList.add("open");
+      };
+      node.addEventListener("click", open);
+      node.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+    document.getElementById("m-close").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
+  </script>
+</body>
+</html>
