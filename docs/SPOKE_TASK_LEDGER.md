@@ -54,7 +54,7 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
 ### [x] STEP 1 — Permanent Strategy & Spoke Task Ledger (`docs/SPOKE_TASK_LEDGER.md`)
 - Document Tier-0 Intake & Process Strategy, 1-on-1 Sponsor Summit vs. Topic-Grouped Conference routing rules, and 3-step rollout sequence in Git.
 
-### [ ] STEP 2 — Specialised Response, Alert, Google Tasks & Calendar Daemon (NEXT)
+### [x] STEP 2 — Specialised Response, Alert, Google Tasks & Calendar Daemon (`automation/google-apps-script/H2O_Response_Daemon.gs`)
 - Upgrade Google Apps Script webhook (`doPost`) with:
   - Deterministic `SPONSOR_1ON1` vs. `GROUP_COHORT` classifier driven by `pillar`, `tags`, and `qualification`.
   - Brushed-metal HTML auto-responder sent from `info@h2o-esg.com` with matched deck links & summit/cohort details.
@@ -62,7 +62,7 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
   - Automated **Google Tasks API** creation (`H2O — 1-on-1 Sponsor Summits` and `H2O — Topic Cohorts` task lists).
   - Automated **Google Calendar** event staging (Google Meet 1-on-1 Summit hold or Topic Cohort session).
 
-### [ ] STEP 3 — WhatsApp-First Regional Layer & Pre-Summit Content Integration
+### [ ] STEP 3 — WhatsApp-First Regional Layer & Pre-Summit Content Integration (NEXT)
 - Generate custom `1200x630` WhatsApp share card (`platinum-ridge/assets/images/og-hub-main.png`) for **Platinum Ridge Communities**.
 - Add pre-filled **Click-to-WhatsApp (`wa.me`)** intake buttons onto `/platinum-ridge/index.html` alongside the web intake form.
 - Build pillar-specific **Pre-Defined Fact-Finding Checklists & Gemini Summit Output Templates** (Target Report + Minutes/Brief) ready for live rollout calls.
