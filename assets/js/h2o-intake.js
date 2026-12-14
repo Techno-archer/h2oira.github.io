@@ -313,19 +313,22 @@
 
       if (H2O_WEBHOOK_URL) {
         try {
-          await fetch(H2O_WEBHOOK_URL, {
+          const res = await fetch(H2O_WEBHOOK_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify(structured)
           });
+          if (!res.ok) throw new Error("Webhook HTTP " + res.status);
           receiptEl.innerHTML = `
-            <strong>TRANSMITTED (${refId})</strong>
-            Your tailored inquiry has been logged directly with the H2O desk. A copy is also ready in your mail client if you wish to attach documents.
+            <strong>TRANSMITTED &amp; LOGGED (${refId})</strong>
+            Your tailored inquiry has been delivered directly to the H2O practice lead. Use <b>Copy Brief</b> if you would like a local copy for your records.
           `;
           receiptEl.classList.add("visible");
+          formEl.reset();
+          return;
         } catch {
           receiptEl.innerHTML = `
-            <strong>BRIEF PREPARED (${refId})</strong>
+            <strong>DIRECT FALLBACK (${refId})</strong>
             Opening your mail client to dispatch directly to <b>info@h2o-esg.com</b>.
           `;
           receiptEl.classList.add("visible");
