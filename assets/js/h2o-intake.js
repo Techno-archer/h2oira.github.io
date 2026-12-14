@@ -1,40 +1,91 @@
 (() => {
+  // Optional direct webhook endpoint (Formspree / Google Apps Script / Make)
+  // Leave blank to use instant client-side brief generation + mailto dispatch, or paste your endpoint URL:
+  const H2O_WEBHOOK_URL = window.H2O_WEBHOOK_URL || "";
+
+  const INTAKE_TAGS = [
+    "Explore Fit & Scope",
+    "Request Technical Dossier",
+    "Benchmark Current Setup",
+    "Request Legibility Review",
+    "Confidential Executive Briefing"
+  ];
+
   const PILLAR_CONFIG = {
     operations: {
       code: "OPS",
-      label: "01 / Workshop & Fleet Intelligence",
-      scopeLabel: "Operational Scale & Deployment Scope",
-      scopes: [
+      label: "01 / Workshop & Fleet",
+      q1Label: "Operational Scale & Footprint",
+      q1Options: [
         "Single Workshop / Fitment Bay (1–5 Bays)",
         "Multi-Branch Workshop or Battery Network (6–25 Bays)",
         "National Distributor / Enterprise Fleet (50+ Vehicles)",
         "Custom Accounting / Point-of-Sale Plugin Integration"
       ],
-      placeholder: "Outline current workshop/fleet size, battery or parts lookup bottlenecks, and target timeline..."
+      q2Label: "Primary Operational Bottleneck",
+      q2Options: [
+        "Manual VIN / Battery / Parts Lookup & Wrong Fitments",
+        "Slow Job-Card Quoting & Inventory Disconnection",
+        "Unverified Battery Warranty Claims & Test Logs",
+        "Predictive Fleet Maintenance & Stock Visibility"
+      ],
+      q3Label: "Target Rollout Horizon",
+      q3Options: [
+        "Immediate Pilot (Within 30 Days)",
+        "Next Quarter Rollout (1–3 Months)",
+        "Strategic Evaluation & Cost-Benefit Review"
+      ],
+      placeholder: "Tell us about your current workshop/fleet workflow, accounting software, or specific questions..."
     },
     governance: {
       code: "GOV",
-      label: "02 / Offsite Institutional Governance & Live Audit",
-      scopeLabel: "Governance & Assurance Mandate",
-      scopes: [
+      label: "02 / Offsite Governance",
+      q1Label: "Entity & Governance Profile",
+      q1Options: [
+        "Listed Board / Public Interest Score Entity",
+        "Mid-Tier Industrial, Mining or Energy Operator",
+        "Multi-Entity Group, Trust or Foundation",
+        "Audit & Risk Committee Advisory Mandate"
+      ],
+      q2Label: "Primary Governance Priority",
+      q2Options: [
         "King V Readiness & Board Mandate Alignment",
         "Fractional Offsite Governance Desk (Continuous Retainer)",
         "Live Audit Trail & ISSA 5000 Assurance Preparation",
-        "Multi-Entity Group, Trust or Foundation Governance"
+        "Replacing Fragmented Spreadsheets With Live Controls"
       ],
-      placeholder: "Outline entity type, board reporting cadence, regulatory/King V priorities, or audit timeline..."
+      q3Label: "Assurance / Board Timeline",
+      q3Options: [
+        "Ahead of Upcoming Audit / Board Cycle",
+        "Within Current Financial Half-Year",
+        "Exploratory Governance Architecture Review"
+      ],
+      placeholder: "Share your entity structure, current board reporting cadence, or specific governance questions..."
     },
     capital: {
       code: "CAP",
-      label: "03 / ESG Institutional Funding Legibility",
-      scopeLabel: "Project & Capital Legibility Profile",
-      scopes: [
-        "Clean Energy / Industrial Transition Initiative",
+      label: "03 / ESG Capital Legibility",
+      q1Label: "Project & Sector Classification",
+      q1Options: [
+        "Clean Energy / Industrial Decarbonization Initiative",
         "Environmental Rehabilitation / Tailings & Resource Stewardship",
         "Green Bond / Sustainability-Linked Underwriting Dossier",
-        "Institutional Allocator / Co-Structuring Mandate"
+        "Institutional Allocator / Co-Structuring Inquiry"
       ],
-      placeholder: "Summarize project sector, verified ESG/technical baseline status, and target capital horizon..."
+      q2Label: "Current Technical & ESG Baseline Status",
+      q2Options: [
+        "Verified Technical / Laboratory Reports Already Held",
+        "Active Operations Seeking Institutional Funding Packaging",
+        "Early-Stage Feasibility Requiring Baseline Calibration",
+        "Institutional Desk Evaluating Qualified ESG Supply"
+      ],
+      q3Label: "Capital Engagement Objective",
+      q3Options: [
+        "Request Capital Legibility Review",
+        "Structure Non-Encumbrance Institutional Participation",
+        "Align Project Dossier With Green Bond / DFI Standards"
+      ],
+      placeholder: "Outline your project sector, verified technical/ESG milestones, and specific capital questions..."
     }
   };
 
@@ -46,8 +97,17 @@
     return "governance";
   }
 
+  function assetPrefix() {
+    const p = window.location.pathname.toLowerCase();
+    if (p.includes("/operations") || p.includes("/offsite-governance") || p.includes("/capital")) {
+      return "../assets/images/";
+    }
+    return "assets/images/";
+  }
+
   function injectDrawer() {
     if (document.getElementById("h2o-intake-backdrop")) return;
+    const imgBase = assetPrefix();
 
     const backdrop = document.createElement("div");
     backdrop.id = "h2o-intake-backdrop";
@@ -60,34 +120,52 @@
       <aside class="intake-drawer">
         <div class="intake-top">
           <div>
-            <span class="intake-eyebrow">CONFIDENTIAL EXECUTIVE DESK</span>
-            <h2 id="intake-heading">Initiate H2O Mandate</h2>
+            <span class="intake-eyebrow">TAILORED BRIEFING &amp; INTAKE DESK</span>
+            <h2 id="intake-heading">Request More Information</h2>
           </div>
-          <button type="button" id="intake-close" class="close-btn">ESC / CLOSE</button>
+          <button type="button" id="intake-close" class="plaque-btn silver sm">ESC / CLOSE</button>
         </div>
 
         <p class="intake-lead">
-          Select an operational, governance, or capital track below to generate a structured mandate brief for direct review by H2O principals.
+          Select a focus tag and answer three quick scoping dropdowns below so H2O can prepare a tailored briefing, technical dossier, or legibility review.
         </p>
+
+        <div class="field-group">
+          <label>Select Inquiry Tag</label>
+          <div id="intake-tag-rack" class="tag-rack">
+            ${INTAKE_TAGS.map((t, i) => `<button type="button" class="intake-tag${i === 0 ? " selected" : ""}" data-tag="${t}">${t}</button>`).join("")}
+          </div>
+        </div>
 
         <form id="h2o-intake-form" class="intake-form">
           <div class="field-group">
             <label for="intake-pillar">Architecture Pillar</label>
             <select id="intake-pillar" name="pillar">
-              <option value="operations">01 / Workshop &amp; Fleet Intelligence</option>
-              <option value="governance">02 / Offsite Institutional Governance &amp; Live Audit</option>
-              <option value="capital">03 / ESG Institutional Funding Legibility</option>
+              <option value="operations">01 / Workshop &amp; Fleet</option>
+              <option value="governance">02 / Offsite Governance</option>
+              <option value="capital">03 / ESG Capital Legibility</option>
             </select>
           </div>
 
           <div class="field-group">
-            <label id="intake-scope-label" for="intake-scope">Engagement Scope</label>
-            <select id="intake-scope" name="scope"></select>
+            <label id="intake-q1-label" for="intake-q1">Scale &amp; Footprint</label>
+            <select id="intake-q1" name="q1"></select>
           </div>
 
           <div class="field-row">
             <div class="field-group">
-              <label for="intake-name">Principal / Executive Name *</label>
+              <label id="intake-q2-label" for="intake-q2">Primary Focus</label>
+              <select id="intake-q2" name="q2"></select>
+            </div>
+            <div class="field-group">
+              <label id="intake-q3-label" for="intake-q3">Target Horizon</label>
+              <select id="intake-q3" name="q3"></select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="intake-name">Your Name &amp; Role *</label>
               <input id="intake-name" name="name" type="text" required placeholder="Full name &amp; title" />
             </div>
             <div class="field-group">
@@ -98,7 +176,7 @@
 
           <div class="field-row">
             <div class="field-group">
-              <label for="intake-email">Corporate Email *</label>
+              <label for="intake-email">Work Email *</label>
               <input id="intake-email" name="email" type="email" required placeholder="name@organization.com" />
             </div>
             <div class="field-group">
@@ -108,45 +186,77 @@
           </div>
 
           <div class="field-group">
-            <label for="intake-notes">Mandate Summary &amp; Objectives *</label>
+            <label for="intake-notes">Specific Questions or Context *</label>
             <textarea id="intake-notes" name="notes" required></textarea>
           </div>
 
           <div class="intake-actions">
-            <button type="submit" class="btn-primary-gold">Dispatch Executive Brief &rarr;</button>
-            <button type="button" id="intake-copy" class="btn-secondary-chrome">Copy Dossier</button>
+            <button type="submit" class="plaque-btn" style="flex:1;">
+              Send Tailored Request
+              <img class="metal-arrow" src="${imgBase}arrow-metal.png" alt="" />
+            </button>
+            <button type="button" id="intake-copy" class="plaque-btn silver">Copy Brief</button>
           </div>
         </form>
 
         <div id="intake-receipt" class="intake-receipt" aria-live="polite"></div>
 
         <div class="intake-footnote">
-          Direct Institutional Desk: <strong>info@h2o-esg.com</strong> &middot; All submissions are treated under strict commercial confidentiality.
+          Direct Desk: <strong>info@h2o-esg.com</strong> &middot; Inquiries are routed directly to the relevant H2O practice lead under strict confidentiality.
         </div>
       </aside>
     `;
 
     document.body.appendChild(backdrop);
 
+    let selectedTag = INTAKE_TAGS[0];
+    const tagRack = document.getElementById("intake-tag-rack");
+    tagRack.addEventListener("click", e => {
+      const btn = e.target.closest(".intake-tag");
+      if (!btn) return;
+      tagRack.querySelectorAll(".intake-tag").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedTag = btn.dataset.tag;
+    });
+
     const pillarEl = document.getElementById("intake-pillar");
-    const scopeLabelEl = document.getElementById("intake-scope-label");
-    const scopeEl = document.getElementById("intake-scope");
+    const q1Label = document.getElementById("intake-q1-label");
+    const q1El = document.getElementById("intake-q1");
+    const q2Label = document.getElementById("intake-q2-label");
+    const q2El = document.getElementById("intake-q2");
+    const q3Label = document.getElementById("intake-q3-label");
+    const q3El = document.getElementById("intake-q3");
     const notesEl = document.getElementById("intake-notes");
     const formEl = document.getElementById("h2o-intake-form");
     const receiptEl = document.getElementById("intake-receipt");
 
-    function syncPillarFields(pillarKey, preselectContext) {
+    function syncPillarFields(pillarKey, preselectContext, preselectTag) {
       const cfg = PILLAR_CONFIG[pillarKey] || PILLAR_CONFIG.governance;
       pillarEl.value = pillarKey;
-      scopeLabelEl.textContent = cfg.scopeLabel;
-      scopeEl.innerHTML = cfg.scopes.map(s => `<option value="${s}">${s}</option>`).join("");
+
+      q1Label.textContent = cfg.q1Label;
+      q1El.innerHTML = cfg.q1Options.map(o => `<option value="${o}">${o}</option>`).join("");
+
+      q2Label.textContent = cfg.q2Label;
+      q2El.innerHTML = cfg.q2Options.map(o => `<option value="${o}">${o}</option>`).join("");
+
+      q3Label.textContent = cfg.q3Label;
+      q3El.innerHTML = cfg.q3Options.map(o => `<option value="${o}">${o}</option>`).join("");
+
       notesEl.placeholder = cfg.placeholder;
       if (preselectContext) {
-        notesEl.value = `Reference Focus: ${preselectContext}\n\n`;
+        notesEl.value = `Module Focus: ${preselectContext}\n\n`;
+      }
+      if (preselectTag) {
+        tagRack.querySelectorAll(".intake-tag").forEach(b => {
+          const match = b.dataset.tag.toLowerCase() === preselectTag.toLowerCase();
+          b.classList.toggle("selected", match);
+          if (match) selectedTag = b.dataset.tag;
+        });
       }
     }
 
-    pillarEl.addEventListener("change", () => syncPillarFields(pillarEl.value, ""));
+    pillarEl.addEventListener("change", () => syncPillarFields(pillarEl.value, "", ""));
 
     function buildPayload() {
       const cfg = PILLAR_CONFIG[pillarEl.value] || PILLAR_CONFIG.governance;
@@ -157,36 +267,77 @@
       const org = document.getElementById("intake-org").value.trim();
       const email = document.getElementById("intake-email").value.trim();
       const phone = document.getElementById("intake-phone").value.trim() || "Not provided";
-      const scope = scopeEl.value;
+      const q1 = q1El.value;
+      const q2 = q2El.value;
+      const q3 = q3El.value;
       const notes = notesEl.value.trim();
 
+      const structured = {
+        reference: refId,
+        tag: selectedTag,
+        pillar: cfg.label,
+        [cfg.q1Label]: q1,
+        [cfg.q2Label]: q2,
+        [cfg.q3Label]: q3,
+        name,
+        organization: org,
+        email,
+        telephone: phone,
+        questions: notes
+      };
+
       const body = [
-        `MANDATE REFERENCE: ${refId}`,
+        `INQUIRY REFERENCE: ${refId}`,
+        `TAG: ${selectedTag}`,
         `PILLAR: ${cfg.label}`,
-        `SCOPE: ${scope}`,
-        `PRINCIPAL: ${name}`,
+        `${cfg.q1Label.toUpperCase()}: ${q1}`,
+        `${cfg.q2Label.toUpperCase()}: ${q2}`,
+        `${cfg.q3Label.toUpperCase()}: ${q3}`,
+        `CONTACT: ${name}`,
         `ORGANIZATION: ${org}`,
         `EMAIL: ${email}`,
         `TELEPHONE: ${phone}`,
         ``,
-        `MANDATE BRIEF:`,
+        `QUESTIONS / CONTEXT:`,
         notes
       ].join("\n");
 
-      return { refId, cfg, org, body };
+      return { refId, cfg, org, body, structured };
     }
 
-    formEl.addEventListener("submit", e => {
+    formEl.addEventListener("submit", async e => {
       e.preventDefault();
-      const { refId, cfg, org, body } = buildPayload();
-      const subject = encodeURIComponent(`[${refId}] ${cfg.label} — ${org}`);
+      const { refId, cfg, org, body, structured } = buildPayload();
+      const subject = encodeURIComponent(`[${refId}] ${selectedTag} — ${cfg.label} (${org})`);
       const mailBody = encodeURIComponent(body);
 
-      receiptEl.innerHTML = `
-        <strong>MANDATE DOSSIER PREPARED: ${refId}</strong>
-        Your email client is opening to dispatch this brief to <b>info@h2o-esg.com</b>. You may also click <b>Copy Dossier</b> to paste directly into your preferred mail client.
-      `;
-      receiptEl.classList.add("visible");
+      if (H2O_WEBHOOK_URL) {
+        try {
+          await fetch(H2O_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(structured)
+          });
+          receiptEl.innerHTML = `
+            <strong>TRANSMITTED (${refId})</strong>
+            Your tailored inquiry has been logged directly with the H2O desk. A copy is also ready in your mail client if you wish to attach documents.
+          `;
+          receiptEl.classList.add("visible");
+        } catch {
+          receiptEl.innerHTML = `
+            <strong>BRIEF PREPARED (${refId})</strong>
+            Opening your mail client to dispatch directly to <b>info@h2o-esg.com</b>.
+          `;
+          receiptEl.classList.add("visible");
+        }
+      } else {
+        receiptEl.innerHTML = `
+          <strong>TAILORED BRIEF PREPARED (${refId})</strong>
+          Your mail client is opening to send this structured inquiry to <b>info@h2o-esg.com</b>. You can also click <b>Copy Brief</b> to paste it anywhere.
+        `;
+        receiptEl.classList.add("visible");
+      }
+
       window.location.href = `mailto:info@h2o-esg.com?subject=${subject}&body=${mailBody}`;
     });
 
@@ -195,12 +346,12 @@
       try {
         await navigator.clipboard.writeText(body);
         receiptEl.innerHTML = `
-          <strong>COPIED TO CLIPBOARD: ${refId}</strong>
-          Formatted mandate dossier copied. Address to <b>info@h2o-esg.com</b> to initiate principal review.
+          <strong>COPIED TO CLIPBOARD (${refId})</strong>
+          Formatted inquiry copied. Send to <b>info@h2o-esg.com</b> for a tailored response.
         `;
         receiptEl.classList.add("visible");
       } catch {
-        receiptEl.innerHTML = `<strong>REFERENCE ${refId}</strong>Please copy your brief from the text field above and send to <b>info@h2o-esg.com</b>.`;
+        receiptEl.innerHTML = `<strong>REFERENCE ${refId}</strong>Please copy your brief above and email to <b>info@h2o-esg.com</b>.`;
         receiptEl.classList.add("visible");
       }
     });
@@ -210,24 +361,24 @@
     backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
-    window.openH2OIntake = (pillarOverride, contextTitle) => {
+    window.openH2OIntake = (pillarOverride, contextTitle, tagOverride) => {
       const targetPillar = pillarOverride || detectDefaultPillar();
-      syncPillarFields(targetPillar, contextTitle || "");
+      syncPillarFields(targetPillar, contextTitle || "", tagOverride || "");
       receiptEl.classList.remove("visible");
       backdrop.classList.add("open");
       setTimeout(() => document.getElementById("intake-name").focus(), 60);
     };
 
-    // Bind all triggers across nav, bottom bars, and section pop-up modals
     document.addEventListener("click", e => {
       const trigger = e.target.closest("[data-open-intake]");
       if (!trigger) return;
       e.preventDefault();
       const pillar = trigger.getAttribute("data-pillar") || detectDefaultPillar();
+      const tag = trigger.getAttribute("data-tag") || "";
       const modalTitleEl = document.getElementById("m-title");
       const modalOpen = document.getElementById("section-modal")?.classList.contains("open");
       const ctx = trigger.getAttribute("data-context") || (modalOpen && modalTitleEl ? modalTitleEl.textContent : "");
-      window.openH2OIntake(pillar, ctx);
+      window.openH2OIntake(pillar, ctx, tag);
     });
   }
 
