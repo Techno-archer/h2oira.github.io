@@ -1,7 +1,7 @@
 (() => {
   // Optional direct webhook endpoint (Formspree / Google Apps Script / Make)
   // Leave blank to use instant client-side brief generation + mailto dispatch, or paste your endpoint URL:
-  const H2O_WEBHOOK_URL = window.H2O_WEBHOOK_URL || "";
+  const H2O_WEBHOOK_URL = window.H2O_WEBHOOK_URL || "https://script.google.com/macros/s/AKfycbzIZcZ8NM3IunwVK3aDpScncikRkXri0QxWuf3yr-2kUa2S2jwQb3aQtkRNZ1-rqgg8_Q/exec";
 
   const INTAKE_TAGS = [
     "Explore Fit & Scope",
@@ -313,9 +313,13 @@
 
       if (H2O_WEBHOOK_URL) {
         try {
+          const isGas = H2O_WEBHOOK_URL.includes("script.google.com");
           const res = await fetch(H2O_WEBHOOK_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            redirect: "follow",
+            headers: isGas
+              ? { "Content-Type": "text/plain;charset=utf-8" }
+              : { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify(structured)
           });
           if (!res.ok) throw new Error("Webhook HTTP " + res.status);
