@@ -297,7 +297,7 @@ function sendClientAutoResponder_(email, name, organization, refId, pillar, tags
       '2. Bidirectional exploration &amp; structured diagnostic Q&amp;A.<br/>' +
       '3. Structured session minutes &amp; action brief distributed to all participants, followed by your tailored implementation roadmap.</p>' +
       '<hr style="border:none;border-top:1px solid rgba(255,255,255,0.14);margin:20px 0;" />' +
-      '<div style="font-size:12px;color:#94a3b8;">Reference: ' + refId + ' &middot; Direct Desk: <a href="mailto:info@h2o-esg.com" style="color:#d4af37;">info@h2o-esg.com</a></div>' +
+      '<div style="font-size:12px;color:#94a3b8;">Reference: ' + refId + ' &middot; Direct Desk: <a href="mailto:info@h2o-esg.com" style="color:#d4af37;">info@h2o-esg.com</a> &middot; WhatsApp: <a href="https://wa.me/27772968632" style="color:#4ade80;">+27 77 296 8632</a></div>' +
     '</div>';
 
   try {

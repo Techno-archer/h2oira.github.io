@@ -25,7 +25,7 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
   3. **Gemini Live Record & Dual-Destination Outputs:**
      - **Target Report (Internal to H2O):** Routed back into H2O's intelligence ledger & NotebookLM corpus to sharpen diagnostics, scope pricing, and system design.
      - **Structured Minutes & Action Brief (External to All Participants):** Clean, jargon-free minutes and next-step action brief sent to every participant.
-  4. **Close & Next Steps (H2O No-Touch Workflow Stream):** Lock in pilot scope, ring-fenced milestone ledger, and automated client provisioning stream.
+  4. **Session Close -> Advance to Next Round (`ROUND_2_ADVANCE`):** Conclude Session 1 by locking the Round-2 scoping/proposal deliverable (advancing to the next round — not final contract close yet), feeding into H2O's internal workflow pipeline.
 
 ### Routing Rule 2: SMEs, Single-Site Operators & Community Leads -> Topic-Grouped Conferences
 - **Who Qualifies:**
@@ -68,7 +68,7 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
 - Upgraded Google Apps Script webhook (`doPost`) with deterministic `SPONSOR_1ON1` vs. `GROUP_COHORT` classifier, brushed-metal HTML auto-responder (`info@h2o-esg.com`) with next-business-day 10:00 SAST anchor + easy time-propose reply, priority alert (`HRH@h2o-esg.com`), Google Tasks API integration, and Google Calendar Meet staging.
 - **Activation Gate:** Paste `automation/google-apps-script/H2O_Response_Daemon.gs` into Apps Script `Code.gs`, enable **Google Tasks API** & **Google Calendar API** under Services, and deploy a New Version.
 
-### [ ] STEP 3 — WhatsApp-First Regional Layer & Pre-Summit Content Integration (NEXT)
+### [x] STEP 3 — WhatsApp-First Regional Layer & Pre-Summit Content Integration (`+27 77 296 8632` + `docs/SUMMIT_PLAYBOOKS.md`)
 - Generate custom `1200x630` WhatsApp share card (`platinum-ridge/assets/images/og-hub-main.png`) for **Platinum Ridge Communities**.
 - Add pre-filled **Click-to-WhatsApp (`wa.me`)** intake buttons onto `/platinum-ridge/index.html` alongside the web intake desk.
 - Build pillar-specific **Pre-Defined Fact-Finding Checklists & Gemini Summit Output Templates** (Internal Target Report + External Minutes/Brief) ready for live rollout calls.
@@ -80,4 +80,14 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
 - **Pipeline Stages to Automate:**
   1. **Webhook & Sheet Watcher:** Detect new `SPONSOR_1ON1` / `GROUP_COHORT` rows and pull matching NotebookLM context to assemble a pre-summit brief packet automatically.
   2. **Post-Summit Gemini Transcript Router:** Ingest Gemini meeting notes -> split into (a) **Internal Target Report** (saved to H2O Drive/NotebookLM) and (b) **External Structured Minutes & Action Brief** (dispatched to participants).
-  3. **Project Provisioning & Milestone Ledger:** On summit close, auto-provision client folder structure, ring-fenced milestone tracker, recurring Google Tasks cadence, and onboarding workflow stream.
+  3. **Round-2 Advancement (`ROUND_2_ADVANCE`):** When Session 1 closes and advances to Round 2 (scoping/proposal stage, prior to final contract execution), auto-provision the Round-2 Scoping Workspace & Proposal Packet.
+  4. **Contract Execution (`CONTRACT_EXECUTED`):** Once signed, provision full client workspace, ring-fenced milestone ledger, recurring Google Tasks cadence, and live workflow stream.
+
+---
+
+## FORWARD-LOOKING EXECUTION: WHATSAPP GROUP RESEARCH & TARGET MAPPING
+- **Objective:** Before opening public WhatsApp traffic on `https://h2o-esg.com/platinum-ridge/`, conduct targeted WhatsApp group and community channel research across **Mooinooi, Marikana, Barnardsvlei, and Buffelspoort**.
+- **Research Deliverables:**
+  1. **Target Group Registry:** Earmark active local business forums, workshop/trades groups, agricultural/lodge networks, and ward/community leadership WhatsApp groups along the N4 Rustenburg–Brits belt.
+  2. **Group Admin & Gatekeeper Protocol:** Identify group admins and community gatekeepers for sanctioned, high-trust introduction posts (no spam).
+  3. **Tailored Drop Assets:** Pair `platinum-ridge/assets/images/og-hub-main.png` (`1200x630` WhatsApp card) with short, value-first WhatsApp voice/text openers mapped to each target group segment.

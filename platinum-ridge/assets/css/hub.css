@@ -354,3 +354,20 @@ input:focus, select:focus, textarea:focus {
   .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
   .hero { padding: 1.75rem 1.35rem; }
 }
+
+.plaque-btn.whatsapp {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+  border-color: #bbf7d0;
+  color: #052e16;
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.28);
+}
+
+.plaque-btn.whatsapp:hover {
+  box-shadow: 0 6px 22px rgba(22, 163, 74, 0.44);
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
