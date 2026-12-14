@@ -12,6 +12,7 @@ const CONFIG = {
   ALERT_EMAIL: "HRH@h2o-esg.com",
   SENDER_ALIAS: "info@h2o-esg.com",
   SENDER_NAME: "H2O Institutional & Regional Desk",
+  SPREADSHEET_ID: "", // Optional: paste Sheet ID, or leave blank to auto-bind via ScriptProperties
   SHEET_NAME: "Intake_Ledger",
   TIMEZONE: "Africa/Johannesburg",
   SPONSOR_TASK_LIST: "H2O — 1-on-1 Sponsor Summits",
@@ -145,8 +146,29 @@ function classifyEngagement_(pillar, tags, qualification, notes) {
   };
 }
 
+function getOrCreateLedgerSpreadsheet_() {
+  const props = PropertiesService.getScriptProperties();
+  const explicitId = (CONFIG.SPREADSHEET_ID || props.getProperty("H2O_LEDGER_SHEET_ID") || "").trim();
+  if (explicitId) {
+    try {
+      return SpreadsheetApp.openById(explicitId);
+    } catch (err) {
+      Logger.log("openById fallback: " + err);
+    }
+  }
+  const active = getOrCreateLedgerSpreadsheet_();
+  if (active) {
+    props.setProperty("H2O_LEDGER_SHEET_ID", active.getId());
+    return active;
+  }
+  const created = SpreadsheetApp.create("H2O & Platinum Ridge — Intake Ledger");
+  props.setProperty("H2O_LEDGER_SHEET_ID", created.getId());
+  Logger.log("Auto-created Ledger Spreadsheet URL: " + created.getUrl());
+  return created;
+}
+
 function logToSheet_(rowObj) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getOrCreateLedgerSpreadsheet_();
   let sheet = ss.getSheetByName(CONFIG.SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(CONFIG.SHEET_NAME);
