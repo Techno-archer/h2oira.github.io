@@ -1,15 +1,12 @@
 # H2O & Platinum Ridge — Master Intake Strategy & Spoke Rollout Ledger
 
-> **Golden Rule:** Keep permanent written record of every architecture rule, webhook routing branch, and rollout step in this ledger so zero steps are skipped across sessions.
+> **Golden Rule:** Keep permanent written record of every architecture rule, webhook routing branch, NotebookLM intelligence mapping, and rollout step in this ledger so zero steps are skipped across sessions.
 
 ---
 
 ## TIER 0 (TOP-LEVEL ENGINE): INTAKE & PROCESS STRATEGY
 
-Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h2o-esg.com/platinum-ridge/` (`PRC-YYYYMMDD-XXXX`) carries:
-- `pillar` (`01 / Operational Automation`, `02 / Institutional Governance`, `03 / Capital Access`, or `Platinum Ridge Communities — ...`)
-- `tags` (chosen focus tags / corridor location)
-- `qualification` (enterprise tier, sponsor role, or regional town)
+Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h2o-esg.com/platinum-ridge/` (`PRC-YYYYMMDD-XXXX`) is classified by `pillar`, `tags`, and `qualification` into one of two engagement tracks:
 
 ### Routing Rule 1: Priority Sponsors & Institutional Decision-Makers -> 1-on-1 Personal Summit
 - **Who Qualifies:**
@@ -18,15 +15,17 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
   - Multi-site Workshop / Fleet Enterprise decision-makers & Board / King V Governance leads
 - **Automated Daemon Actions:**
   1. Log row to private Google Sheet (`Intake_Ledger`) with `PRIORITY = SPONSOR_1ON1`.
-  2. Send brushed-metal HTML response from `info@h2o-esg.com` containing their `H2O-` / `PRC-` reference ID, direct link to the matched **5-Slide Deep-Dive Deck**, and **1-on-1 Personal Summit (Google Meet Video Conference)** scheduling invitation.
+  2. Send brushed-metal HTML response from `info@h2o-esg.com` containing their `H2O-` / `PRC-` reference ID, direct link to the matched **5-Slide Deep-Dive Deck**, and a **provisional next-business-day 10:00 SAST (45-min) 1-on-1 Personal Summit (Google Meet)** hold (setting an immediate "let's go" pace while inviting them to reply with their earliest alternative slot if already booked).
   3. Send immediate priority alert to `HRH@h2o-esg.com`.
   4. Create high-priority **Google Task** (`[1-ON-1 SUMMIT] <Org> — <Pillar>`) with 24-hour SLA.
-  5. Stage a **Google Calendar** 1-on-1 Personal Summit hold with Google Meet enabled.
+  5. Stage **Google Calendar** 1-on-1 Personal Summit hold with Google Meet conference link auto-generated.
 - **4-Stage Strategized 1-on-1 Summit Protocol:**
-  1. **Curated Visual Briefing:** Present the matched 5-slide deck + NotebookLM schematic visuals tailored to their chosen webhook tags.
-  2. **Bidirectional Exploration & Pre-Defined Fact-Finding:** Walk through structured diagnostic questions mapped to their chosen focus tags.
-  3. **Gemini Live Record & Automated Outputs:** Record the Google Meet session with Gemini -> generate **Target Report**, **Structured Minutes**, and **Action Brief** sent to all participants.
-  4. **Close & Next Steps:** Transition into pilot onboarding, ring-fenced milestone ledger, or workflow automation stream.
+  1. **Curated Bespoke Briefing (NotebookLM-Primed):** Pull intelligence from the topic-specific NotebookLM knowledge base matched to their chosen webhook tags to generate tailor-made briefing visuals, explainers, and deck supplements (zero generic templates).
+  2. **Bidirectional Exploration & Pre-Defined Fact-Finding:** Walk through structured diagnostic Q&A mapped to their chosen focus tags.
+  3. **Gemini Live Record & Dual-Destination Outputs:**
+     - **Target Report (Internal to H2O):** Routed back into H2O's intelligence ledger & NotebookLM corpus to sharpen diagnostics, scope pricing, and system design.
+     - **Structured Minutes & Action Brief (External to All Participants):** Clean, jargon-free minutes and next-step action brief sent to every participant.
+  4. **Close & Next Steps (H2O No-Touch Workflow Stream):** Lock in pilot scope, ring-fenced milestone ledger, and automated client provisioning stream.
 
 ### Routing Rule 2: SMEs, Single-Site Operators & Community Leads -> Topic-Grouped Conferences
 - **Who Qualifies:**
@@ -34,11 +33,22 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
   - Single-branch workshops & community project applicants across Mooinooi, Marikana, Barnardsvlei, and Buffelspoort
 - **Automated Daemon Actions:**
   1. Log row to private Google Sheet (`Intake_Ledger`) with `PRIORITY = GROUP_COHORT`.
-  2. Send tailored HTML response from `info@h2o-esg.com` assigning them to the matching **Topic-Grouped Conference** cohort + WhatsApp quick-connect option.
+  2. Send tailored HTML response from `info@h2o-esg.com` assigning them to the matching **Topic-Grouped Roundtable Conference** cohort + WhatsApp quick-connect option.
   3. Create **Google Task** under the topic cohort (`[COHORT: <Topic>] <Org>`) so leads batch cleanly by subject.
-  4. Attach to the scheduled **Google Calendar** Topic-Grouped Conference session.
+  4. Stage **Google Calendar** Topic-Grouped Conference slot.
 - **4-Stage Grouped Conference Protocol:**
-  1. **Topic Deck & Visual Walkthrough** -> 2. **Structured Cohort Q&A & Fact-Finding** -> 3. **Gemini Record -> Cohort Summary Brief & Minutes to All Participants** -> 4. **Onboarding Stream Assignment**.
+  1. **NotebookLM-Primed Topic Deck & Visual Walkthrough** -> 2. **Structured Cohort Q&A & Fact-Finding** -> 3. **Gemini Live Record -> Internal Target Report (to H2O) + Cohort Minutes & Brief (to All Participants)** -> 4. **Onboarding Stream Assignment**.
+
+---
+
+## TOPIC-SPECIFIC NOTEBOOKLM INTELLIGENCE MAPPING
+
+| Intake Pillar / Chosen Tags | Primed NotebookLM Knowledge Base | Bespoke Output Generated Pre-Summit |
+| :--- | :--- | :--- |
+| **01 / Operational Automation** (Workshop, Fleet, Front-Desk Triage) | `Notebook 1: Real Data Intake and Front Desk Architecture Strategy` (+ sanitized operational workflows) | Custom branch-flow explainer, quote-to-bay bottleneck map & pilot ROI brief |
+| **02 / Institutional Governance** (King V, Board Assurance, Offsite Desk) | `Judgment Scarcity: The H2O Strategic Reasoning Architecture` & `System Hardening & Precedent Alignment` | Retainer vs. Big-4 consulting comparison brief & continuous assurance architecture |
+| **03 / Capital Access** (Green Bonds, DFI, Corporate SLP / CSI) | `H2O ESG Master Context` & `Notebook 3: H2O Treasury Subscription Confirmation and Participation Instrument` | Ring-fenced disbursement ledger brief & ESG / SLP legibility dossier |
+| **Platinum Ridge Communities** (Mooinooi, Marikana, Barnardsvlei, Buffelspoort) | Dedicated `Platinum Ridge Communities — Western Limb SME & CSI Desk` Notebook | Corridor SLP/CSI project brief or tailored SME back-office onboarding pack |
 
 ---
 
@@ -49,21 +59,25 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
 - Interactive 5-slide briefing decks deployed across all 3 pillars (`/operations/deck.html`, `/offsite-governance/deck.html`, `/capital/deck.html`).
 - IP-sanitized **ESG & Institutional Independence Loop** schematic embedded in `capital/deck.html#slide-3` and `capital/index.html`.
 - `info@h2o-esg.com` Workspace alias active + live Google Apps Script webhook logging to private Google Sheet.
-- **Platinum Ridge Communities** portal staged at `https://h2o-esg.com/platinum-ridge/` (unlinked from flagship nav until Daemon is live).
+- **Platinum Ridge Communities** portal staged at `https://h2o-esg.com/platinum-ridge/` (unlinked from flagship nav until Daemon & WhatsApp layer are live).
 
 ### [x] STEP 1 — Permanent Strategy & Spoke Task Ledger (`docs/SPOKE_TASK_LEDGER.md`)
-- Document Tier-0 Intake & Process Strategy, 1-on-1 Sponsor Summit vs. Topic-Grouped Conference routing rules, and 3-step rollout sequence in Git.
+- Document Tier-0 Intake & Process Strategy, 1-on-1 Sponsor Summit vs. Topic-Grouped Conference routing rules, NotebookLM intelligence mapping, and 3-step rollout sequence in Git.
 
 ### [x] STEP 2 — Specialised Response, Alert, Google Tasks & Calendar Daemon (`automation/google-apps-script/H2O_Response_Daemon.gs`)
-- Upgrade Google Apps Script webhook (`doPost`) with:
-  - Deterministic `SPONSOR_1ON1` vs. `GROUP_COHORT` classifier driven by `pillar`, `tags`, and `qualification`.
-  - Brushed-metal HTML auto-responder sent from `info@h2o-esg.com` with matched deck links & summit/cohort details.
-  - Instant priority alert email to `HRH@h2o-esg.com`.
-  - Automated **Google Tasks API** creation (`H2O — 1-on-1 Sponsor Summits` and `H2O — Topic Cohorts` task lists).
-  - Automated **Google Calendar** event staging (Google Meet 1-on-1 Summit hold or Topic Cohort session).
+- Upgraded Google Apps Script webhook (`doPost`) with deterministic `SPONSOR_1ON1` vs. `GROUP_COHORT` classifier, brushed-metal HTML auto-responder (`info@h2o-esg.com`) with next-business-day 10:00 SAST anchor + easy time-propose reply, priority alert (`HRH@h2o-esg.com`), Google Tasks API integration, and Google Calendar Meet staging.
+- **Activation Gate:** Paste `automation/google-apps-script/H2O_Response_Daemon.gs` into Apps Script `Code.gs`, enable **Google Tasks API** & **Google Calendar API** under Services, and deploy a New Version.
 
 ### [ ] STEP 3 — WhatsApp-First Regional Layer & Pre-Summit Content Integration (NEXT)
 - Generate custom `1200x630` WhatsApp share card (`platinum-ridge/assets/images/og-hub-main.png`) for **Platinum Ridge Communities**.
-- Add pre-filled **Click-to-WhatsApp (`wa.me`)** intake buttons onto `/platinum-ridge/index.html` alongside the web intake form.
-- Build pillar-specific **Pre-Defined Fact-Finding Checklists & Gemini Summit Output Templates** (Target Report + Minutes/Brief) ready for live rollout calls.
-- Perform final pre-launch check and open **Platinum Ridge Communities** to live WhatsApp traffic.
+- Add pre-filled **Click-to-WhatsApp (`wa.me`)** intake buttons onto `/platinum-ridge/index.html` alongside the web intake desk.
+- Build pillar-specific **Pre-Defined Fact-Finding Checklists & Gemini Summit Output Templates** (Internal Target Report + External Minutes/Brief) ready for live rollout calls.
+
+---
+
+## PERIPHERAL SUB-PROJECT: H2O "NO-TOUCH" INTERNAL PIPELINE (LLAMA PC)
+- **Objective:** Automate H2O's internal prospect-to-project lifecycle on the Llama PC account holder so 30–100+ active enterprise and regional clients run with near-zero manual admin overhead.
+- **Pipeline Stages to Automate:**
+  1. **Webhook & Sheet Watcher:** Detect new `SPONSOR_1ON1` / `GROUP_COHORT` rows and pull matching NotebookLM context to assemble a pre-summit brief packet automatically.
+  2. **Post-Summit Gemini Transcript Router:** Ingest Gemini meeting notes -> split into (a) **Internal Target Report** (saved to H2O Drive/NotebookLM) and (b) **External Structured Minutes & Action Brief** (dispatched to participants).
+  3. **Project Provisioning & Milestone Ledger:** On summit close, auto-provision client folder structure, ring-fenced milestone tracker, recurring Google Tasks cadence, and onboarding workflow stream.

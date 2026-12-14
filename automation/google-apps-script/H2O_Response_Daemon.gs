@@ -277,7 +277,7 @@ function sendClientAutoResponder_(email, name, organization, refId, pillar, tags
     ? '<p style="margin:12px 0;"><strong>Provisional Google Meet Video Conference:</strong><br/>' +
       calendarInfo.when + '<br/>' +
       '<a href="' + calendarInfo.meetLink + '" style="color:#0f172a;font-weight:bold;">' + calendarInfo.meetLink + '</a><br/>' +
-      '<span style="font-size:12px;color:#475569;">Reply to this email if you prefer an alternative time window.</span></p>'
+      '<span style="font-size:12px;color:#475569;">We have reserved the next available morning slot to keep momentum moving—simply reply with two alternative times if your schedule is already committed.</span></p>'
     : '';
 
   const htmlBody =
@@ -295,7 +295,7 @@ function sendClientAutoResponder_(email, name, organization, refId, pillar, tags
       '<p style="color:#cbd5e1;font-size:14px;line-height:1.6;"><strong>What to Expect in Our Session:</strong><br/>' +
       '1. Targeted walkthrough of the briefing deck &amp; visual architecture matched to your focus areas.<br/>' +
       '2. Bidirectional exploration &amp; structured diagnostic Q&amp;A.<br/>' +
-      '3. Full session minutes, target report &amp; implementation roadmap distributed to all participants.</p>' +
+      '3. Structured session minutes &amp; action brief distributed to all participants, followed by your tailored implementation roadmap.</p>' +
       '<hr style="border:none;border-top:1px solid rgba(255,255,255,0.14);margin:20px 0;" />' +
       '<div style="font-size:12px;color:#94a3b8;">Reference: ' + refId + ' &middot; Direct Desk: <a href="mailto:info@h2o-esg.com" style="color:#d4af37;">info@h2o-esg.com</a></div>' +
     '</div>';
