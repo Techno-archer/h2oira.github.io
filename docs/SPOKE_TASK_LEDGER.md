@@ -91,3 +91,9 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
   1. **Target Group Registry:** Earmark active local business forums, workshop/trades groups, agricultural/lodge networks, and ward/community leadership WhatsApp groups along the N4 Rustenburg–Brits belt.
   2. **Group Admin & Gatekeeper Protocol:** Identify group admins and community gatekeepers for sanctioned, high-trust introduction posts (no spam).
   3. **Tailored Drop Assets:** Pair `platinum-ridge/assets/images/og-hub-main.png` (`1200x630` WhatsApp card) with short, value-first WhatsApp voice/text openers mapped to each target group segment.
+
+---
+
+## LLAMA PC + META WHATSAPP CLOUD API BRIDGE (`automation/llama-pc/`)
+- **Inbound WhatsApp Catching & Routing (`wa_cloud_bridge.py`):** Official Meta WhatsApp Business Cloud API webhook -> local Llama classification (`localhost:11434`) -> Google Apps Script `H2O_Response_Daemon.gs` -> instant WhatsApp confirmation + Google Task & Calendar routing.
+- **Lifecycle Worker (`pipeline_worker.py`):** Automates Gemini transcript splitting (Internal Target Report vs. External Minutes), `ROUND_2_ADVANCE` scoping folders, and `CONTRACT_EXECUTED` client workspaces.
