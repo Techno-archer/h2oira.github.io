@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop & Fleet Intelligence — Full Briefing Deck | H2O</title>
+  <meta name="description" content="5-slide executive briefing on sub-second VIN-to-battery & parts fitment, automated workshop job-card workflows, predictive fleet telemetry, and warranty packs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="H2O" />
+  <meta property="og:url" content="https://h2o-esg.com/operations/deck.html" />
+  <meta property="og:title" content="Workshop & Fleet Intelligence — Full Briefing Deck | H2O" />
+  <meta property="og:description" content="5-slide executive briefing on sub-second VIN-to-battery & parts fitment, automated workshop job-card workflows, predictive fleet telemetry, and warranty packs." />
+  <meta property="og:image" content="https://h2o-esg.com/assets/images/og-h2o-operations.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Workshop & Fleet Intelligence — Full Briefing Deck | H2O" />
+  <meta name="twitter:description" content="5-slide executive briefing on sub-second VIN-to-battery & parts fitment, automated workshop job-card workflows, predictive fleet telemetry, and warranty packs." />
+  <meta name="twitter:image" content="https://h2o-esg.com/assets/images/og-h2o-operations.png" />
+  <link rel="icon" type="image/png" href="../assets/images/h2o-crest.png" />
+  <link rel="stylesheet" href="../assets/css/h2o-deck.css" />
+</head>
+<body data-pillar="operations">
+  <header class="deck-header">
+    <a class="brand" href="../" aria-label="H2O Home">
+      <div class="brand-mark"><img src="../assets/images/h2o-crest.png" alt="H2O Sovereign Brand Crest" /></div>
+      <div class="brand-text">
+        <span class="brand-title">H2O</span>
+        <span class="brand-sub">01 / OPERATIONAL AUTOMATION — DEEP-DIVE DECK</span>
+      </div>
+    </a>
+    <nav class="header-actions" aria-label="Deck Navigation">
+      <a class="brand" href="./" style="font-size:0.84rem; color:var(--ink-muted); gap:0.55rem;">
+        <img class="metal-arrow left" src="../assets/images/arrow-metal.png" alt="" />
+        Pillar Overview
+      </a>
+      <button type="button" class="cta-cluster" data-open-intake="operations">
+        <span class="plaque-btn sm">More Information</span>
+        <img class="metal-arrow" src="../assets/images/arrow-metal.png" alt="" />
+      </button>
+    </nav>
+  </header>
+
+  <main class="deck-viewer">
+    <div class="deck-toolbar">
+      <div class="slide-pills" role="tablist" aria-label="Slide Selector">
+        <button type="button" class="slide-pill active" role="tab" aria-selected="true">01 · THESIS</button>
+          <button type="button" class="slide-pill" role="tab" aria-selected="false">02 · FITMENT ENGINE</button>
+          <button type="button" class="slide-pill" role="tab" aria-selected="false">03 · WORKFLOW PLUGIN</button>
+          <button type="button" class="slide-pill" role="tab" aria-selected="false">04 · FLEET TELEMETRY</button>
+          <button type="button" class="slide-pill" role="tab" aria-selected="false">05 · WARRANTY & PILOT</button>
+      </div>
+      <div class="slide-counter" id="slide-counter">SLIDE 01 OF 05</div>
+    </div>
+
+    <div class="slide-progress-track" aria-hidden="true">
+      <div class="slide-progress-fill" id="slide-progress-fill"></div>
+    </div>
+
+    <section class="deck-stage theme-cyan" aria-live="polite">
+      <div>
+        
+      <article class="deck-slide active" id="slide-1">
+        <div class="slide-kicker">SLIDE 01 // OPERATIONAL BOTTLENECKS & REVENUE LEAKAGE</div>
+        <h1>Eliminating Diagnostic Delay, Wrong-Part Fitment & Warranty Rejection</h1>
+        <p class="slide-lead">High-volume workshops, parts counters, and commercial fleets lose margin every day to manual catalogue lookups, incomplete job-card telemetry, and rejected warranty claims.</p>
+        <div class="slide-grid-3">
+          <div class="slide-metric-card">
+            <span class="m-tag">DIAGNOSTIC DRAG</span>
+            <h3>Manual Cross-Referencing</h3>
+            <p>Technicians and counter staff spend 15–25 minutes per vehicle reconciling VIN variants, OEM part numbers, and reserve-capacity specs.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">FITMENT RETURNS</span>
+            <h3>Preventable Comebacks</h3>
+            <p>Mismatched CCA ratings, AGM/EFB chemistry errors, and superseded part numbers trigger costly bay rework and customer churn.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">CLAIM LEAKAGE</span>
+            <h3>Unverified Warranty Packs</h3>
+            <p>Without timestamped diagnostic logs and serial-number provenance, valid manufacturer claims are routinely written off.</p>
+          </div>
+        </div>
+        <div class="slide-callout-light">
+          <strong>H2O Operational Mandate</strong>
+          <p>Automate vehicle identification, technical specification matching, and audit-grade job-card documentation directly inside your existing workshop workflow—without replacing your current ERP or POS.</p>
+        </div>
+      </article>
+      <article class="deck-slide" id="slide-2">
+        <div class="slide-kicker">SLIDE 02 // SUB-SECOND VIN-TO-PART PRECISION</div>
+        <h1>Deterministic VIN-to-Battery & Technical Parts Matching</h1>
+        <p class="slide-lead">Entering a 17-character VIN or registration resolves exact manufacturer electrical load, start-stop chemistry, physical footprint, and cross-referenced replacement SKUs in under one second.</p>
+        <div class="slide-grid-2">
+          <div class="slide-metric-card">
+            <span class="m-tag">EXACT TECHNICAL SPEC</span>
+            <h3>Chemistry, CCA & Terminal Geometry</h3>
+            <p>Automatically enforces AGM, EFB, or flooded lead-acid requirements, reserve capacity thresholds, hold-down profiles, and BMS reset protocols.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">INVENTORY SYNC</span>
+            <h3>Live Stock & Alternative Tiering</h3>
+            <p>Surfaces primary OEM-equivalent and heavy-duty fleet alternatives matched to live branch stock levels so counter teams quote accurately on the first call.</p>
+          </div>
+        </div>
+        <div class="slide-callout-light">
+          <strong>Zero Guesswork at the Counter</strong>
+          <p>Junior counter staff and mobile field technicians perform with master-technician accuracy on every vehicle make, model year, and engine variant.</p>
+        </div>
+      </article>
+      <article class="deck-slide" id="slide-3">
+        <div class="slide-kicker">SLIDE 03 // NON-DISRUPTIVE WORKSHOP INTEGRATION</div>
+        <h1>Plug-In Automation Over Existing Job Cards & Billing Systems</h1>
+        <p class="slide-lead">H2O deploys as a lightweight overlay alongside your existing accounting, workshop management, or point-of-sale tools—zero multi-month IT rip-and-replace.</p>
+        <div class="slide-grid-3">
+          <div class="slide-metric-card">
+            <span class="m-tag">STEP 1 · INTAKE</span>
+            <h3>Instant Bay Check-In</h3>
+            <p>Capture VIN, odometer, and initial alternator/battery state-of-health in seconds via mobile or counter terminal.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">STEP 2 · EXECUTION</span>
+            <h3>Guided Fitment & BMS Checklist</h3>
+            <p>Technicians follow concise vehicle-specific fitment and battery-registration steps with mandatory photo/meter checkpoints.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">STEP 3 · HANDOVER</span>
+            <h3>Automated Customer & Fleet Certificate</h3>
+            <p>Generates a branded digital health certificate and warranty registration record upon invoice closure.</p>
+          </div>
+        </div>
+        <div class="slide-callout-light">
+          <strong>Rapid Deployment</strong>
+          <p>Single-branch and multi-depot rollouts go live in days rather than quarters, preserving existing invoicing workflows while capturing structured telemetry.</p>
+        </div>
+      </article>
+      <article class="deck-slide" id="slide-4">
+        <div class="slide-kicker">SLIDE 04 // PREDICTIVE FLEET & CORRIDOR DISPATCH</div>
+        <h1>Preventing Roadside Breakdowns Across Mining, Logistics & Municipal Fleets</h1>
+        <p class="slide-lead">For commercial fleets operating across demanding routes and harsh thermal cycles, reactive battery or electrical failure costs far more than the replacement component.</p>
+        <div class="slide-grid-2">
+          <div class="slide-metric-card">
+            <span class="m-tag">PROACTIVE REPLACEMENT</span>
+            <h3>Cranking & Charging Trend Alerts</h3>
+            <p>Flags voltage-drop degradation, parasitic drain, and alternator ripple anomalies across depot visits before a vehicle fails mid-route.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">CORRIDOR DISPATCH</span>
+            <h3>Mobile Field-Service Coordination</h3>
+            <p>Routes nearest mobile fitment units with pre-verified part numbers and vehicle histories for rapid turnaround on regional corridors.</p>
+          </div>
+        </div>
+        <div class="slide-callout-light">
+          <strong>Measurable Uptime Gain</strong>
+          <p>Shifts fleet electrical maintenance from emergency roadside callouts to scheduled depot interventions.</p>
+        </div>
+      </article>
+      <article class="deck-slide" id="slide-5">
+        <div class="slide-kicker">SLIDE 05 // EVIDENCE PACKS & 30-DAY PILOT ROADMAP</div>
+        <h1>Manufacturer-Grade Warranty Claims & Structured Pilot Rollout</h1>
+        <p class="slide-lead">Every installation and diagnostic test writes an immutable serial-numbered record—protecting branch margins and simplifying supplier warranty recovery.</p>
+        <div class="slide-grid-3">
+          <div class="slide-metric-card">
+            <span class="m-tag">WEEK 1</span>
+            <h3>Catalog & Branch Calibration</h3>
+            <p>Map active battery/parts SKU catalog, configure branch terminals, and onboard counter & bay leads.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">WEEKS 2–3</span>
+            <h3>Live Counter & Bay Execution</h3>
+            <p>Run live VIN-to-fitment lookups, automated job-card evidence capture, and digital customer warranty registration.</p>
+          </div>
+          <div class="slide-metric-card">
+            <span class="m-tag">WEEK 4</span>
+            <h3>Margin & Return Audit</h3>
+            <p>Review turnaround speed, return-rate reduction, and supplier-ready warranty claim packs before multi-site expansion.</p>
+          </div>
+        </div>
+        <div class="slide-callout-light">
+          <strong>Next Step</strong>
+          <p>Click Request Operational Pilot below to schedule a 20-minute fitment & workflow walkthrough tailored to your workshop or fleet depot.</p>
+        </div>
+      </article>
+      </div>
+
+      <div class="deck-controls">
+        <div class="deck-nav-pair">
+          <button type="button" class="cta-cluster" id="btn-prev-slide">
+            <img class="metal-arrow left" src="../assets/images/arrow-metal.png" alt="" />
+            <span class="plaque-btn silver sm">Previous</span>
+          </button>
+          <button type="button" class="cta-cluster" id="btn-next-slide">
+            <span class="plaque-btn sm">Next Slide</span>
+            <img class="metal-arrow" src="../assets/images/arrow-metal.png" alt="" />
+          </button>
+        </div>
+
+        <div class="deck-nav-pair">
+          <button type="button" class="cta-cluster" data-open-intake="operations">
+            <span class="plaque-btn sm">Request Operational Pilot</span>
+            <img class="metal-arrow" src="../assets/images/arrow-metal.png" alt="" />
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="deck-footer">
+    <div>H2O &middot; Use Left / Right Arrow Keys or Slide Pills to Navigate</div>
+    <div>
+      <a href="./" style="display:inline-flex; align-items:center; gap:0.45rem;">
+        <img class="metal-arrow left" src="../assets/images/arrow-metal.png" alt="" />
+        Back to Pillar Overview
+      </a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/h2o-intake.js"></script>
+  <script src="../assets/js/h2o-slide-deck.js"></script>
+</body>
+</html>
