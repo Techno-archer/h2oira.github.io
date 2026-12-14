@@ -191,8 +191,8 @@
           </div>
 
           <div class="intake-actions">
-            <button type="submit" class="plaque-btn" style="flex:1;">
-              Send Tailored Request
+            <button type="submit" class="cta-cluster" style="flex:1;">
+              <span class="plaque-btn" style="flex:1;">Send Tailored Request</span>
               <img class="metal-arrow" src="${imgBase}arrow-metal.png" alt="" />
             </button>
             <button type="button" id="intake-copy" class="plaque-btn silver">Copy Brief</button>

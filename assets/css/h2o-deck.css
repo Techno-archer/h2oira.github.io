@@ -29,51 +29,58 @@ body {
   flex-direction: column;
 }
 
-/* Header & H2O Crest with Subtle White-Silver Halo -> Bright Gold Hover Glow */
+/* Header & Full-Banner H2O Device (No Resting Box/Glow -> Light Silver Frame & Glow on Hover) */
 .deck-header {
   max-width: 1380px;
   width: 100%;
   margin: 0 auto;
-  padding: 1.25rem 2rem;
+  padding: 0.65rem 2rem;
+  min-height: 118px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.5rem;
   border-bottom: 1px solid var(--border-chrome);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   text-decoration: none;
   color: var(--ink-primary);
+  align-self: stretch;
 }
 
 .brand-mark {
-  width: 60px;
-  height: 60px;
-  border: 1px solid rgba(241, 245, 249, 0.35);
-  border-radius: 6px;
-  background: #070a10;
-  overflow: hidden;
-  display: block;
+  height: 104px;
+  width: 104px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 16px rgba(241, 245, 249, 0.22), 0 4px 14px rgba(0, 0, 0, 0.65);
-  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+  box-shadow: none;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease, filter 0.28s ease;
 }
 
 .brand-mark img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  border-radius: 6px;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.75));
 }
 
 .brand:hover .brand-mark {
-  border-color: var(--gold);
-  box-shadow: 0 0 26px rgba(212, 175, 55, 0.62), 0 0 10px rgba(255, 232, 145, 0.45);
-  transform: scale(1.03);
+  border-color: rgba(226, 232, 240, 0.78);
+  box-shadow: 0 0 22px rgba(226, 232, 240, 0.34), inset 0 0 12px rgba(241, 245, 249, 0.16);
+  filter: brightness(1.06);
+  transform: scale(1.02);
 }
 
 .brand-sub {
@@ -87,19 +94,58 @@ body {
   gap: 0.45rem;
 }
 
-/* Sculpted Metallic Arrow Icon */
+/* Standalone Faceted Silver-Titanium Arrowhead (Transparent PNG) */
 .metal-arrow {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
-  border-radius: 2px;
   flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.72));
+  transition: transform 0.22s ease, filter 0.22s ease;
 }
 
 .metal-arrow.left {
   transform: scaleX(-1);
+}
+
+.cta-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cta-cluster:hover .plaque-btn {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.cta-cluster:hover .metal-arrow {
+  transform: translateX(3px);
+  filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.48));
+}
+
+.deck-plate:hover .cta-cluster .metal-arrow,
+.chevron-node:hover .cta-cluster .metal-arrow {
+  transform: translateX(3px);
+  filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.48));
+}
+
+.deck-footer a:hover .metal-arrow:not(.left),
+.brand:hover .metal-arrow:not(.left) {
+  transform: translateX(3px);
+}
+
+.deck-footer a:hover .metal-arrow.left,
+.brand:hover .metal-arrow.left {
+  transform: scaleX(-1) translateX(3px);
 }
 
 /* Brushed Gold & Silver Metallic Plaque Buttons (4:1 Engineered Texture) */
