@@ -57,7 +57,7 @@
     receipt.innerHTML = `<strong>TRANSMITTING BRIEF (${refId})...</strong><br/>Routing your submission to the Platinum Ridge Communities &amp; H2O Intake Ledger.`;
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+    const timer = setTimeout(() => controller.abort(), 30000);
 
     try {
       const res = await fetch(WEBHOOK_URL, {
@@ -88,7 +88,7 @@
       const mailBody = encodeURIComponent(`Ref: ${refId}\nArea: ${areaVal}\nTrack: ${payload.pillar}\nName: ${payload.name}\nBusiness/Org: ${payload.organization}\nPhone: ${payload.phone}\n\n${payload.notes}`);
 
       styleReceipt("rgba(212, 175, 55, 0.75)", "rgba(212, 175, 55, 0.12)");
-      receipt.innerHTML = `<strong>BRIEF QUEUED (${refId})</strong><br/>Direct desk gateway timed out (${err.name === "AbortError" ? "12s gateway delay" : err.message}). Complete instant dispatch via either direct channel:<br/><div style="margin-top:0.65rem; display:flex; flex-wrap:wrap; gap:0.6rem;"><a href="https://wa.me/27772968632?text=${waText}" target="_blank" rel="noopener" style="padding:0.45rem 0.85rem; background:#16a34a; color:#fff; border-radius:5px; text-decoration:none; font-weight:600;">Send via WhatsApp Desk (+27 77 296 8632)</a><a href="mailto:info@h2o-esg.com?subject=${mailSubject}&body=${mailBody}" style="padding:0.45rem 0.85rem; background:#d4af37; color:#111827; border-radius:5px; text-decoration:none; font-weight:600;">Dispatch via Email (info@h2o-esg.com)</a></div>`;
+      receipt.innerHTML = `<strong>BRIEF QUEUED (${refId})</strong><br/>Direct desk gateway timed out (${err.name === "AbortError" ? "30s gateway delay" : err.message}). Complete instant dispatch via either direct channel:<br/><div style="margin-top:0.65rem; display:flex; flex-wrap:wrap; gap:0.6rem;"><a href="https://wa.me/27772968632?text=${waText}" target="_blank" rel="noopener" style="padding:0.45rem 0.85rem; background:#16a34a; color:#fff; border-radius:5px; text-decoration:none; font-weight:600;">Send via WhatsApp Desk (+27 77 296 8632)</a><a href="mailto:info@h2o-esg.com?subject=${mailSubject}&body=${mailBody}" style="padding:0.45rem 0.85rem; background:#d4af37; color:#111827; border-radius:5px; text-decoration:none; font-weight:600;">Dispatch via Email (info@h2o-esg.com)</a></div>`;
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
