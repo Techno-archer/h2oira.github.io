@@ -11,3 +11,6 @@ Use this canonical visual prompt specification whenever generating new NotebookL
 - **Pillar 01 Accent (Operations):** `#38bdf8` (Electric Cyan)
 - **Pillar 02 Accent (Offsite Governance):** `#e2e8f0` (Brushed Titanium)
 - **Pillar 03 Accent (ESG Capital Legibility):** `#d4af37` (24k Brushed Gold)
+
+## Reconstructed NotebookLM Studio Full-Bleed Schematic Formula
+> Generate full-bleed 16:9 industrial-luxury schematic plates on a riveted brushed-steel and dark obsidian circuit chassis (`#06090e` to `#141e2e`), featuring a warm brushed-brass chamfered top title plaque, glowing electric-cyan (`#38bdf8`) and 24k gold (`#d4af37`) interlocking directional diagrams, and a brushed-steel bottom thesis bar. Overlay concise, high-contrast labels directly onto the diagram nodes rather than dense bullet paragraphs, and exclude all internal stack or compute jargon.
