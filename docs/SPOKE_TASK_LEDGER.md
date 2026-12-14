@@ -102,3 +102,10 @@ Every submission from `https://h2o-esg.com` (`H2O-YYYYMMDD-XXXX`) and `https://h
 
 ## WHATSAPP TARGET GROUP REGISTRY (`docs/WHATSAPP_TARGET_GROUPS.md`)
 - **Pre-Launch Research & Gatekeeper Registry:** Structured corridor mapping across **Mooinooi, Marikana, Barnardsvlei, and Buffelspoort** plus pre-approved, zero-jargon WhatsApp openers and final go-live gates.
+
+---
+
+## ACTIVE PRODUCTION DAEMON & GEMINI VAULT POINTER (`UID 1001`)
+- **System Service:** `/etc/systemd/system/h2o-llama-daemon.service` running as **`User=llama` (`UID 1001`)** on `127.0.0.1:8787`.
+- **Vault Container Pointer:** `/etc/h2o/llama_vault.env` (`chmod 0600`, `llama:llama`, sourced from `/home/heinrich-hattingh/IROS_PLATFORM/state/gemini_api_key.txt`) provides `GEMINI_API_KEY` (`gemini-2.5-flash`) alongside local Ollama (`llama3.2:latest`) with zero public exposure.
+- **Workspace Root:** `/home/llama/H2O_Client_Workspaces/`.
